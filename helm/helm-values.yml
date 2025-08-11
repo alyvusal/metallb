@@ -1,0 +1,22 @@
+configInline:
+#  peers:
+#  - peer-address: 10.0.0.1
+#    peer-asn: 64512
+#    my-asn: 64512
+#  address-pools:
+#  - name: default
+#    protocol: bgp
+#    addresses:
+#    - 198.51.100.0/24
+   address-pools:
+   - name: metal-lb-ip-space
+     protocol: layer2
+     addresses:
+     - 192.168.251.155-192.158.251.155
+
+# https://hub.helm.sh/charts/stable/metallb
+# helm install metallb -f helm-values.yaml stable/metallb
+#Please note: By default, this chart expects a ConfigMap named 'metallb-config' 
+#within the same namespace as the chart is deployed. 
+#This is different (!) than the MetalLB documentation, 
+#which asks you to create a ConfigMap in the metallb-system namespace, with the name of 'config'.

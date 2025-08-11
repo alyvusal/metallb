@@ -1,0 +1,18 @@
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: docker-range
+  namespace: metallb-system
+spec:
+  addresses:
+  # Docker subnet gw:
+  # docker network inspect -f '{{range .IPAM.Config }}{{ .Gateway }} {{end}}' kind | cut -f1,2 |cut -d'.' -f1,2
+  # docker network inspect -f '{{.IPAM.Config}}' kind
+  - 172.18.255.200-172.18.255.240
+---
+# if don't define below setting, by default all pools will be used
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: empty
+  namespace: metallb-system
